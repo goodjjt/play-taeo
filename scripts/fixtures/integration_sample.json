@@ -1,0 +1,14 @@
+{
+  "_comment": "테스트용으로 직접 만든 샘플입니다. 실제 응답이 아니며, 알려진 응답 구조(stockName, totalInfos)만 따릅니다.",
+  "stockName": "삼성전자",
+  "itemCode": "005930",
+  "totalInfos": [
+    {"code": "lastClosePrice", "key": "전일", "value": "70,000"},
+    {"code": "marketValue", "key": "시총", "value": "420조 1,234억"},
+    {"code": "highPriceOf52Weeks", "key": "52주 최고", "value": "88,800"},
+    {"code": "lowPriceOf52Weeks", "key": "52주 최저", "value": "49,900"},
+    {"code": "per", "key": "PER", "value": "15.20배"},
+    {"code": "pbr", "key": "PBR", "value": "1.35배"},
+    {"code": "dividendYieldRatio", "key": "배당수익률", "value": "2.06%"}
+  ]
+}

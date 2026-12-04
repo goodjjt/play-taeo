@@ -61,3 +61,14 @@ python3 -m http.server 8000
 
 - **조작**: 포인터 드래그(`drags` 맵으로 멀티터치 지원), 1P는 WASD, 방향키는 1인 모드에서 1P, 2인 모드에서 2P. P 또는 Esc로 일시정지, M은 음소거, B는 음악 켜기/끄기, Enter 또는 Space로 확인.
 - **localStorage 키**: `ppyong_best`, `ppyong_best2`(모드별 최고 점수), `ppyong_stage1`, `ppyong_stage2`(모드별 해금된 최고 스테이지, 최대 81), `ppyong_music`. 모든 저장소 접근은 try/catch로 감싸져 있으니(모든 게임 공통) 계속 그렇게 유지하세요.
+
+## 스크립트 (`scripts/`)
+
+게임이 아니므로 런처 `GAMES`에 넣지 않습니다.
+
+- `scripts/naver_stock.py`: 네이버 증권에서 종목 투자 지표(시가총액, PER, PBR, 배당수익률, 52주 최고·최저)를 가져옵니다. 기본 종목은 삼성전자(005930)입니다. 표준 라이브러리만 씁니다. 모바일 JSON(`m.stock.naver.com/api/stock/{code}/integration`)을 먼저 쓰고, 실패하거나 빠진 지표는 PC 페이지(`finance.naver.com/item/main.naver`, cp949) HTML에서 채웁니다. 둘 다 비공식 엔드포인트라 바뀔 수 있습니다.
+  - 실행: `python3 scripts/naver_stock.py [--code 005930] [--json] [--out DIR]`. `--out`을 주면 `DIR/{code}_YYYYMMDD_HHMMSS.json`을 쓰고 `DIR/{code}.csv`에 한 줄을 덧붙입니다.
+- 단위 테스트(네트워크 없음): `python3 -m unittest discover -s scripts`. `scripts/fixtures/`의 샘플은 실제 응답이 아니라 직접 만든 것입니다.
+- Docker: `scripts/Dockerfile`(python:3.13-slim, root가 아닌 사용자, 결과는 `/data` 볼륨에 저장).
+  - `docker build -t naver-stock scripts`
+  - `docker run --rm -v "$PWD/stock-data:/data" naver-stock` (다른 종목은 뒤에 `--code 000660`)
